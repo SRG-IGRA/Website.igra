@@ -1,0 +1,893 @@
+`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SRG IGRA | Programmer</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #050505;
+            --card: rgba(255,255,255,0.04);
+            --border: rgba(255,255,255,0.09);
+            --green: #00ff88;
+            --cyan: #00d9ff;
+            --text: #ffffff;
+            --muted: #8b8b95;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0,255,136,.12), transparent 30%),
+                radial-gradient(circle at 80% 30%, rgba(0,217,255,.10), transparent 30%),
+                #050505;
+        }
+
+        .glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .18;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .glow.one {
+            background: var(--green);
+            top: 10%;
+            left: -100px;
+        }
+
+        .glow.two {
+            background: var(--cyan);
+            right: -100px;
+            top: 50%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%,100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-60px);
+            }
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1100px, 92%);
+            padding: 14px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(10,10,10,.65);
+            backdrop-filter: blur(20px);
+
+            border: 1px solid var(--border);
+            border-radius: 16px;
+
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: "Space Mono", monospace;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 140px 20px 80px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border: 1px solid rgba(0,255,136,.25);
+            background: rgba(0,255,136,.05);
+            border-radius: 100px;
+
+            color: var(--green);
+            font-family: "Space Mono", monospace;
+            font-size: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 10vw, 115px);
+            line-height: .95;
+            letter-spacing: -6px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(
+                90deg,
+                var(--green),
+                var(--cyan)
+            );
+
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            font-size: clamp(22px, 4vw, 34px);
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .buttons {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .primary {
+            color: #000;
+            background: var(--green);
+            box-shadow: 0 0 30px rgba(0,255,136,.15);
+        }
+
+        .primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0,255,136,.3);
+        }
+
+        .secondary {
+            color: white;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.03);
+        }
+
+        .secondary:hover {
+            border-color: var(--green);
+            color: var(--green);
+            transform: translateY(-5px);
+        }
+
+        /* CODE WINDOW */
+
+        .code-window {
+            margin: 70px auto 0;
+            max-width: 650px;
+
+            text-align: left;
+
+            background: rgba(10,10,10,.8);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.5),
+                0 0 50px rgba(0,255,136,.05);
+        }
+
+        .window-bar {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+            background: #555;
+        }
+
+        .code {
+            padding: 25px;
+            font-family: "Space Mono", monospace;
+            font-size: 13px;
+            line-height: 1.9;
+            color: #bbb;
+        }
+
+        .green {
+            color: var(--green);
+        }
+
+        .blue {
+            color: var(--cyan);
+        }
+
+        /* SECTIONS */
+
+        section {
+            width: min(1100px, 90%);
+            margin: auto;
+            padding: 120px 0;
+        }
+
+        .section-label {
+            color: var(--green);
+            font-family: "Space Mono", monospace;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(35px, 6vw, 55px);
+            letter-spacing: -2px;
+            margin-bottom: 50px;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .about-card {
+            padding: 35px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            backdrop-filter: blur(15px);
+        }
+
+        .about-card p {
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        /* SKILLS */
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .skill {
+            padding: 25px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-7px);
+            border-color: rgba(0,255,136,.4);
+            background: rgba(0,255,136,.04);
+        }
+
+        .skill-icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .skill h3 {
+            margin-bottom: 7px;
+        }
+
+        .skill p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* PROJECTS */
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project {
+            position: relative;
+            padding: 35px;
+            min-height: 270px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            border-radius: 20px;
+            border: 1px solid var(--border);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.06),
+                    rgba(255,255,255,.015)
+                );
+
+            overflow: hidden;
+            transition: .4s;
+        }
+
+        .project::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: var(--green);
+            filter: blur(100px);
+            opacity: 0;
+            right: -80px;
+            bottom: -80px;
+            transition: .4s;
+        }
+
+        .project:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0,255,136,.35);
+        }
+
+        .project:hover::before {
+            opacity: .15;
+        }
+
+        .project-number {
+            color: var(--green);
+            font-family: "Space Mono", monospace;
+            font-size: 13px;
+        }
+
+        .project h3 {
+            font-size: 25px;
+            margin: 15px 0 10px;
+        }
+
+        .project p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .project-link {
+            color: var(--green);
+            text-decoration: none;
+            margin-top: 25px;
+            display: inline-block;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            text-align: center;
+            padding: 70px 30px;
+
+            border-radius: 25px;
+            border: 1px solid var(--border);
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(0,255,136,.08),
+                    transparent 60%
+                );
+        }
+
+        .contact-box h2 {
+            font-size: clamp(35px, 6vw, 60px);
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 5%;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--green);
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 700px) {
+
+            nav {
+                top: 10px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                letter-spacing: -3px;
+            }
+
+            .about-grid,
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .skills {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .skills {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+</div>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        SRG<span>IGRA</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            &lt; AVAILABLE TO BUILD /&gt;
+        </div>
+
+        <h1>
+            SRG <span>IGRA</span>
+        </h1>
+
+        <h2>
+            Programmer & Developer
+        </h2>
+
+        <p>
+            I build modern digital experiences, experiment with technology,
+            and turn ideas into useful software.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#projects" class="btn primary">
+                Explore My Work
+            </a>
+
+            <a href="#contact" class="btn secondary">
+                Let's Connect
+            </a>
+
+        </div>
+
+
+        <!-- CODE WINDOW -->
+
+        <div class="code-window">
+
+            <div class="window-bar">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="code">
+
+                <div>
+                    <span class="blue">const</span>
+                    developer = {
+                </div>
+
+                <div>
+                    &nbsp;&nbsp;name:
+                    <span class="green">"SRG IGRA"</span>,
+                </div>
+
+                <div>
+                    &nbsp;&nbsp;role:
+                    <span class="green">"Programmer"</span>,
+                </div>
+
+                <div>
+                    &nbsp;&nbsp;passion:
+                    <span class="green">"Building cool things"</span>
+                </div>
+
+                <div>};</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="section-label">01 / ABOUT</div>
+
+    <h2 class="section-title">
+        A little about <span class="green">me.</span>
+    </h2>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+
+            <p>
+                I'm SRG IGRA, a programmer who enjoys exploring technology,
+                writing code and building projects from ideas.
+                I'm continuously learning and improving my development skills.
+            </p>
+
+        </div>
+
+        <div class="about-card">
+
+            <p>
+                My goal is simple: learn more, build more and create
+                software that people can actually use.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="section-label">02 / SKILLS</div>
+
+    <h2 class="section-title">
+        Technologies I <span class="green">use.</span>
+    </h2>
+
+    <div class="skills">
+
+        <div class="skill">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Semantic and accessible web structure.</p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Responsive interfaces and animations.</p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Interactive web applications.</p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">🐍</div>
+            <h3>Python</h3>
+            <p>Programming and automation.</p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">🔧</div>
+            <h3>Git</h3>
+            <p>Version control and collaboration.</p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-icon">🚀</div>
+            <h3>GitHub</h3>
+            <p>Projects and source-code hosting.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <div class="section-label">03 / PROJECTS</div>
+
+    <h2 class="section-title">
+        Things I've <span class="green">built.</span>
+    </h2>
+
+    <div class="projects">
+
+        <div class="project">
+
+            <div>
+                <div class="project-number">PROJECT 01</div>
+
+                <h3>Portfolio Website</h3>
+
+                <p>
+                    A modern personal portfolio designed to showcase
+                    programming skills and projects.
+                </p>
+            </div>
+
+            <a href="#" class="project-link">
+                View project →
+            </a>
+
+        </div>
+
+
+        <div class="project">
+
+            <div>
+                <div class="project-number">PROJECT 02</div>
+
+                <h3>Web Application</h3>
+
+                <p>
+                    A responsive web application focused on providing
+                    a simple and useful user experience.
+                </p>
+            </div>
+
+            <a href="#" class="project-link">
+                View project →
+            </a>
+
+        </div>
+
+
+        <div class="project">
+
+            <div>
+                <div class="project-number">PROJECT 03</div>
+
+                <h3>Python Project</h3>
+
+                <p>
+                    A Python project demonstrating programming,
+                    logic and problem-solving skills.
+                </p>
+            </div>
+
+            <a href="#" class="project-link">
+                View project →
+            </a>
+
+        </div>
+
+
+        <div class="project">
+
+            <div>
+                <div class="project-number">PROJECT 04</div>
+
+                <h3>Coming Soon</h3>
+
+                <p>
+                    Something new is currently being built.
+                    Check back soon for the next project.
+                </p>
+            </div>
+
+            <a href="#contact" class="project-link">
+                Stay tuned →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="contact-box">
+
+        <div class="section-label">
+            04 / CONTACT
+        </div>
+
+        <h2>
+            Let's build something.
+        </h2>
+
+        <p>
+            Have an idea, project or just want to connect?
+        </p>
+
+        <a
+            href="mailto:your@email.com"
+            class="btn primary"
+        >
+            Contact Me
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    Built with ❤️ and code by
+    <span>SRG IGRA</span>
+
+</footer>
+
+
+<script>
+
+    /* Reveal animation */
+
+    const elements =
+        document.querySelectorAll(
+            "section, .code-window"
+        );
+
+    const observer =
+        new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform =
+                            "translateY(0)";
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.1
+            }
+        );
+
+
+    elements.forEach(element => {
+
+        element.style.opacity = "0";
+        element.style.transform = "translateY(30px)";
+        element.style.transition =
+            "all .8s ease";
+
+        observer.observe(element);
+
+    });
+
+</script>
+
+</body>
+</html>
+```
